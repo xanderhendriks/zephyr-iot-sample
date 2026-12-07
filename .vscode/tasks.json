@@ -37,7 +37,7 @@
         {
             "label": "Start OpenOCD",
             "type": "shell",
-            "command": "/opt/toolchains/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/openocd",
+            "command": "/opt/toolchains/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr/bin/openocd",
             "args": [
                 "-f",
                 "interface/stlink.cfg",
