@@ -41,7 +41,7 @@ static void print_ip_info(struct net_if *iface) {
 static void mqtt_publish_message(void);
 
 static void wifi_event_handler(struct net_mgmt_event_callback *cb,
-                               uint32_t mgmt_event, struct net_if *iface) {
+                               uint64_t mgmt_event, struct net_if *iface) {
   switch (mgmt_event) {
   case NET_EVENT_WIFI_CONNECT_RESULT:
     struct wifi_status *status = (struct wifi_status *)cb->info;
