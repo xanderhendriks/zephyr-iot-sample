@@ -4,8 +4,8 @@
             "name": "Debug with VSCode (ST-Link)",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/zephyr-iot-sample/build/zephyr/zephyr.elf",
-            "cwd": "${workspaceFolder}/zephyr-iot-sample",
+            "program": "${workspaceFolder}/build/zephyr/zephyr.elf",
+            "cwd": "${workspaceFolder}",
             "MIMode": "gdb",
             "miDebuggerPath": "/opt/toolchains/zephyr-sdk-1.0.1/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
             "stopAtEntry": true,
@@ -21,7 +21,7 @@
                     "text": "monitor reset halt"
                 },
                 {
-                    "text": "file ${workspaceFolder}/zephyr-iot-sample/build/zephyr/zephyr.elf"
+                    "text": "file ${workspaceFolder}/build/zephyr/zephyr.elf"
                 },
                 {
                     "text": "load"

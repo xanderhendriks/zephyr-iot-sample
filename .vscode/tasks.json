@@ -12,7 +12,7 @@
                 "app"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/zephyr-iot-sample"
+                "cwd": "${workspaceFolder}"
             },
             "group": {
                 "kind": "build",
@@ -30,7 +30,7 @@
                 "openocd"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/zephyr-iot-sample"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": []
         },

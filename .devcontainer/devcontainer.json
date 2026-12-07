@@ -2,8 +2,11 @@
   "name": "Zephyr IoT Sample Container",
   "image": "zephyrprojectrtos/ci:v0.30.0",
   "platform": "linux/amd64",
-  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workdir,type=bind",
-  "workspaceFolder": "/workdir",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workdir/zephyr-iot-sample,type=bind",
+  "workspaceFolder": "/workdir/zephyr-iot-sample",
+  "mounts": [
+    "source=zephyr-iot-sample-west,target=/workdir,type=volume"
+  ],
   "runArgs": [
     "--privileged",
     "--user=1000:1000",
@@ -12,12 +15,24 @@
     "--mount",
     "type=bind,source=/mnt/c/Users/xande/.ssh,target=/home/user/.ssh,readonly"
   ],
-  "extensions": [
-    "ms-vscode.cmake-tools",
-    "ms-vscode.cpptools",
-    "ms-vscode.cpptools-extension-pack",
-    "ms-azuretools.vscode-docker",
-    "xaver.clang-format"
-  ],
-  "postCreateCommand": "ln -s zephyr-iot-sample/.vscode .vscode"
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "/bin/bash"
+          }
+        }
+      },
+      "extensions": [
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-extension-pack",
+        "ms-azuretools.vscode-docker",
+        "xaver.clang-format"
+      ]
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
 }
