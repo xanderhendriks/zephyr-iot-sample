@@ -7,7 +7,7 @@
             "program": "${workspaceFolder}/zephyr-iot-sample/build/zephyr/zephyr.elf",
             "cwd": "${workspaceFolder}/zephyr-iot-sample",
             "MIMode": "gdb",
-            "miDebuggerPath": "/opt/toolchains/zephyr-sdk-0.17.0/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "miDebuggerPath": "/opt/toolchains/zephyr-sdk-1.0.1/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
             "stopAtEntry": true,
             "svdFile": "${workspaceFolder}/.vscode/STM32L4S5.svd",
             "setupCommands": [
