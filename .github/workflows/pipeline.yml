@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v7.0.1
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
       - name: Setup Zephyr project
@@ -24,7 +24,8 @@ jobs:
         run: |
           west build -b b_l4s5i_iot01a app
       - name: Upload sample_application artifacts
-        uses: actions/upload-artifact@v4.6.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: zephyr-sample_application
-          path: app/build/zephyr/zephyr.*
+          path: build/zephyr/zephyr.*
+          if-no-files-found: error
