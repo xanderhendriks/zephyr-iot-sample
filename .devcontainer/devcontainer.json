@@ -9,7 +9,7 @@
   ],
   "runArgs": [
     "--privileged",
-    "--user=1000:1000",
+    "--user=user",
     "--mount",
     "type=bind,source=/dev/bus/usb,target=/dev/bus/usb",
     "--mount",
@@ -30,7 +30,8 @@
         "ms-vscode.cpptools",
         "ms-vscode.cpptools-extension-pack",
         "ms-azuretools.vscode-docker",
-        "xaver.clang-format"
+        "xaver.clang-format",
+        "mcu-debug.peripheral-viewer"
       ]
     }
   },

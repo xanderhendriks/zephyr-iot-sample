@@ -8,26 +8,31 @@
             "cwd": "${workspaceFolder}",
             "MIMode": "gdb",
             "miDebuggerPath": "/opt/toolchains/zephyr-sdk-1.0.1/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
-            "stopAtEntry": true,
-            "svdFile": "${workspaceFolder}/.vscode/STM32L4S5.svd",
+            "miDebuggerServerAddress": "localhost:3333",
+            "useExtendedRemote": true,
+            // The temporary breakpoint on main below does this: with a remote target,
+            // stopAtEntry stops in the reset handler instead.
+            "stopAtEntry": false,
+            // Chip registers for the Peripheral Viewer extension, from the CMSIS pack
+            // Keil::STM32L4xx_DFP@3.1.0. Needs internet access when debugging starts.
+            "svdPath": "https://pack-content.cmsis.io/Keil/STM32L4xx_DFP/3.1.0/CMSIS/SVD/STM32L4S5.svd",
             "setupCommands": [
                 {
                     "text": "-enable-pretty-printing"
-                },
-                {
-                    "text": "target extended-remote :3333"
-                },
+                }
+            ],
+            "postRemoteConnectCommands": [
                 {
                     "text": "monitor reset halt"
-                },
-                {
-                    "text": "file ${workspaceFolder}/build/zephyr/zephyr.elf"
                 },
                 {
                     "text": "load"
                 },
                 {
                     "text": "monitor reset init"
+                },
+                {
+                    "text": "tbreak main"
                 }
             ],
             "preLaunchTask": "Start OpenOCD",
